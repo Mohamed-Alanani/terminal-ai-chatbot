@@ -1,5 +1,6 @@
 from openai import (
     APIConnectionError,
+    APIError,
     APIStatusError,
     AuthenticationError,
     OpenAI,
@@ -43,4 +44,9 @@ class LLMService:
         except APIStatusError as error:
             raise RuntimeError(
                 f"OpenAI API returned an error: {error.status_code}"
+            ) from error
+
+        except APIError as error:
+            raise RuntimeError(
+                f"OpenAI API error: {error}"
             ) from error
